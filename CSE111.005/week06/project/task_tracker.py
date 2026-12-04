@@ -39,8 +39,16 @@ def add_task():
         writer.writerow(new_task)
     print("Task added successfully")
 
-# def display_tasks():
+def display_tasks():
+    for task in tasks:
+        print(f"{task['id']} - {task['task']} - {task['date']} - {task['status']}")
 
+def delete_task():
+    del_task = input("Enter id to delete a task: ")
+    for task in tasks:
+        if task["id"] == del_task:
+            tasks.remove(task)
+            print("Task deleted successfully")
 
 
 def main():
@@ -57,6 +65,10 @@ def main():
 
     if menu == "1":
         add_task()
+    elif menu == "2":
+        display_tasks()
+    elif menu == "3":
+        delete_task()
     
 if __name__ == "__main__":
     main()
