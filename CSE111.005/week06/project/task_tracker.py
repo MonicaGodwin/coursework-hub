@@ -11,7 +11,7 @@ import datetime
 def add_task():
     tasks = []
     task_id = len(tasks) + 1
-    task = input("Enter Task to track ")
+    task = input("Enter Task to track: ")
     dated = datetime.date.today()
     status = "Not Done"
 
