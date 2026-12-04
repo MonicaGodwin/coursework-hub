@@ -1,0 +1,52 @@
+import csv
+import datetime
+
+# tasks = {
+#     "id": "Id",
+#     "task": "Item",
+#     "date": "Date",
+#     "status": "status"
+# }
+
+def add_task():
+    tasks = []
+    task_id = len(tasks) + 1
+    task = input("Enter Task to track ")
+    dated = datetime.date.today()
+    status = "Not Done"
+
+    new_task = {
+        "id": task_id,
+        "task": task,
+        "date": dated,
+        "status": status
+    }
+    tasks.append(new_task)
+
+    with open("task.csv", "a") as content:
+        writer = csv.DictWriter(content, fieldnames=["id", "task", "date", "status"])
+        if content.tell() == 0:
+            writer.writeheader()
+        writer.writerow(new_task)
+    print("Task added successfully")
+
+
+
+
+def main():
+    menu = input(
+        f"=== SELECT AN OPTION FROM THE MENU === \n\n"
+        f"1. Add Task\n"
+        f"2. Display Tasks\n"
+        f"3. Delete Tasks\n"
+        f"4. Update Task\n"
+        f"5. Summarize Task\n"
+        f"6. Track Progress\n"
+        f"7. Exit\n\n"
+    )
+
+    if menu == "1":
+        add_task()
+    
+if __name__ == "__main__":
+    main()
