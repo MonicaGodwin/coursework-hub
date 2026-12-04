@@ -1,6 +1,7 @@
 import csv
 import datetime
 
+# Task Layouts:
 # tasks = {
 #     "id": "Id",
 #     "task": "Item",
@@ -43,13 +44,6 @@ def display_tasks():
     for task in tasks:
         print(f"{task['id']} - {task['task']} - {task['date']} - {task['status']}")
 
-# def delete_task():
-#     del_task = input("Enter id to delete a task: ")
-#     for task in tasks:
-#         if task["id"] == del_task:
-#             tasks.remove(task)
-#             print("Task deleted successfully")
-
 def delete_task():
     del_task = input("Enter id to delete a task: ")
 
@@ -71,8 +65,6 @@ def delete_task():
         )
         writer.writeheader()
         writer.writerows(tasks)
-
-def 
 
 def main():
     menu = input(
