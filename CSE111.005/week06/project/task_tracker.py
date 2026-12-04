@@ -43,13 +43,36 @@ def display_tasks():
     for task in tasks:
         print(f"{task['id']} - {task['task']} - {task['date']} - {task['status']}")
 
+# def delete_task():
+#     del_task = input("Enter id to delete a task: ")
+#     for task in tasks:
+#         if task["id"] == del_task:
+#             tasks.remove(task)
+#             print("Task deleted successfully")
+
 def delete_task():
     del_task = input("Enter id to delete a task: ")
+
+    task_found = False
+
     for task in tasks:
         if task["id"] == del_task:
             tasks.remove(task)
+            task_found = True
             print("Task deleted successfully")
+            break
 
+    if not task_found:
+        print("Task ID not found")
+    with open("task.csv", "w", newline="") as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=["id", "task", "date", "status"]
+        )
+        writer.writeheader()
+        writer.writerows(tasks)
+
+def 
 
 def main():
     menu = input(
