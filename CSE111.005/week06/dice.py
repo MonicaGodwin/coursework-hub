@@ -5,6 +5,7 @@ import random
 
 def main():
     root = tk.Tk()
+    root.option_add("*Font", "Helvetica 16")
     frm_main = Frame(root)
     frm_main.master.title("Dice")
     frm_main.pack(padx=3,pady=3,fill=tk.BOTH,expand=True)
@@ -24,12 +25,37 @@ def setup_main(frm):
     ent_count = IntEntry(frm, width=2, lower_bound=1, upper_bound=10)
     ent_count.grid(row=1, column=1)
 
-    btn_row = Button(frm, text="Roll it")
-    btn_row.grid(row=2,column=0)
+    btn_roll = Button(frm, text="Roll it")
+    btn_roll.grid(row=2,column=0)
 
     lbl_roll = Label(frm, text="")
     lbl_roll.grid(row=3, column=0)
 
+    def roll_dice(sides, count):
+        sum = 0
+        roll_text = ""
+        for roll in range(count):
+            die_roll = random.randint(1, sides)
+            sum += die_roll
+            roll_text += f"{die_roll} "
+        roll_text += f"Total {sum}"
+        return roll_text
+
+    def roll_action():
+        try:
+            sides = ent_sides.get()
+        except ValueError:
+            lbl_roll.config(text="Enter a valid number")
+            return
+        try:
+            count = ent_count.get()
+        except ValueError:
+            lbl_roll.config(text="Enter a valid number")
+            return
+
+        lbl_text = roll_dice(sides, count)
+        btn_roll.config(text=lbl_text)
+    btn_roll.config(command=roll_action)
 
 if __name__ == "__main__":
     main()
