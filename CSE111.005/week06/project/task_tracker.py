@@ -8,8 +8,17 @@ import datetime
 #     "status": "status"
 # }
 
+def load_tasks():
+    task = []
+    with open("task.csv", "r") as file:
+        reader = csv.DictReader(file)
+        for rows in reader:
+            task.append(rows)
+    return task
+
+tasks = load_tasks()
+
 def add_task():
-    tasks = []
     task_id = len(tasks) + 1
     task = input("Enter Task to track: ")
     dated = datetime.date.today()
@@ -30,6 +39,7 @@ def add_task():
         writer.writerow(new_task)
     print("Task added successfully")
 
+# def display_tasks():
 
 
 
