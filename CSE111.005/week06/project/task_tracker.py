@@ -66,6 +66,15 @@ def delete_task():
         writer.writeheader()
         writer.writerows(tasks)
 
+def update_task():
+    task_id_to_update = input("Enter task id: ")
+    task_to_update = input("Enter task to update: ")
+    for task in tasks:
+        if task["task_id"] == task_id_to_update:
+            task["task_id"] = task_to_update
+            print("Task updated")
+
+
 def main():
     menu = input(
         f"=== SELECT AN OPTION FROM THE MENU === \n\n"
