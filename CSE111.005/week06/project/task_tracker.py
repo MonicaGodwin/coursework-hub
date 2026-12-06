@@ -93,6 +93,10 @@ def main():
         display_tasks()
     elif menu == "3":
         delete_task()
+    elif menu == "4":
+        update_task()
+    elif menu == "5":
+        summarize_task()
     
 if __name__ == "__main__":
     main()
