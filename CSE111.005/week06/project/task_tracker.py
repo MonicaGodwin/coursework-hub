@@ -81,7 +81,11 @@ def summarize_task():
             print(
                 f"{task} was added on the {task["dated"]} with the status {task["status"]}"
             )
-    
+
+
+def track_progress():
+    for task in tasks:
+        
 
 def main():
     menu = input(
