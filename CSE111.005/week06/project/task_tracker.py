@@ -85,7 +85,8 @@ def summarize_task():
 
 def track_progress():
     for task in tasks:
-        
+        if task["status"] == "Not Done":
+    
 
 def main():
     menu = input(
