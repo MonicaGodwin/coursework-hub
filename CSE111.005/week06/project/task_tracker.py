@@ -74,6 +74,10 @@ def update_task():
             task["task_id"] = task_to_update
             print("Task updated")
 
+def summarize_task():
+    for task in tasks:
+        
+    
 
 def main():
     menu = input(
