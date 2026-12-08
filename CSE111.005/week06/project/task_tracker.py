@@ -75,8 +75,12 @@ def update_task():
             print("Task updated")
 
 def summarize_task():
+    task_id = input("Enter task id: ")
     for task in tasks:
-        
+        if task["id"] == task_id:
+            print(
+                f"{task} was added on the {task["dated"]} with the status {task["status"]}"
+            )
     
 
 def main():
