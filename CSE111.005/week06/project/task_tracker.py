@@ -113,7 +113,7 @@ def main():
     elif menu == "5":
         summarize_task()
     elif menu == "6":
-        
+        track_progress()
     
 if __name__ == "__main__":
     main()
