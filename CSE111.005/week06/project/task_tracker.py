@@ -112,6 +112,8 @@ def main():
         update_task()
     elif menu == "5":
         summarize_task()
+    elif menu == "6":
+        
     
 if __name__ == "__main__":
     main()
