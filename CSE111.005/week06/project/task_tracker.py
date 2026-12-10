@@ -114,36 +114,60 @@ def summarize_task():
 
 
 def track_progress():
-    id_to_track = input("Enter an id to mark  status: ")
+    task_id = input("Enter task ID to mark as done: ")
+
     for task in tasks:
-        if task["status"] == id_to_track:
+        if task["id"] == task_id:
             task["status"] = "Done"
+
+            save_tasks()
+
+            print("Task marked as Done!")
+            return
+
+    print("Task ID not found.")
     
 
 def main():
-    menu = input(
-        f"=== SELECT AN OPTION FROM THE MENU === \n\n"
-        f"1. Add Task\n"
-        f"2. Display Tasks\n"
-        f"3. Delete Tasks\n"
-        f"4. Update Task\n"
-        f"5. Summarize Task\n"
-        f"6. Track Progress\n"
-        f"7. Exit\n\n"
-    )
+    while True:
+        menu = input(
+            "\n=== SELECT AN OPTION FROM THE MENU ===\n\n"
+            "1. Add Task\n"
+            "2. Display Tasks\n"
+            "3. Delete Task\n"
+            "4. Update Task\n"
+            "5. Summarize Task\n"
+            "6. Track Progress\n"
+            "7. Exit\n\n"
+            "Enter your choice: "
+        )
 
-    if menu == "1":
-        add_task()
-    elif menu == "2":
-        display_tasks()
-    elif menu == "3":
-        delete_task()
-    elif menu == "4":
-        update_task()
-    elif menu == "5":
-        summarize_task()
-    elif menu == "6":
-        track_progress()
+        if menu == "1":
+            add_task()
+
+        elif menu == "2":
+            display_tasks()
+
+        elif menu == "3":
+            delete_task()
+
+        elif menu == "4":
+            update_task()
+
+        elif menu == "5":
+            summarize_task()
+
+        elif menu == "6":
+            track_progress()
+
+        elif menu == "7":
+            print("Thank you for using Task Tracker!")
+            break
+
+        else:
+            print("Invalid option. Please try again.")
+
+
     
 if __name__ == "__main__":
     main()
