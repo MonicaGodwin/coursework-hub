@@ -26,26 +26,36 @@ def load_tasks():
 
 tasks = load_tasks()
 
+def save_tasks():
+    with open("task.csv", "w", newline="") as file:
+        fieldnames = ["id", "task", "date", "status"]
+
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+
+        writer.writeheader()
+        writer.writerows(tasks)
+
 def add_task():
-    task_id = len(tasks) + 1
-    task = input("Enter Task to track: ")
+    if tasks:
+        task_id = max(int(task["id"]) for task in tasks) + 1
+    else:
+        task_id = 1
+
+    task_name = input("Enter Task to track: ")
     dated = datetime.date.today()
-    status = "Not Done"
 
     new_task = {
-        "id": task_id,
-        "task": task,
-        "date": dated,
-        "status": status
+        "id": str(task_id),
+        "task": task_name,
+        "date": str(dated),
+        "status": "Not Done"
     }
-    tasks.append(new_task)
 
-    with open("task.csv", "a") as content:
-        writer = csv.DictWriter(content, fieldnames=["id", "task", "date", "status"])
-        if content.tell() == 0:
-            writer.writeheader()
-        writer.writerow(new_task)
-    print("Task added successfully")
+    tasks.append(new_task)
+    save_tasks()
+
+    print("Task added successfully!")
+
 
 def display_tasks():
     for task in tasks:
