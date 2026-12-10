@@ -58,8 +58,16 @@ def add_task():
 
 
 def display_tasks():
+    if not tasks:
+        print("No tasks available.")
+        return
+
     for task in tasks:
-        print(f"{task['id']} - {task['task']} - {task['date']} - {task['status']}")
+        print(
+            f"{task['id']} - {task['task']} - "
+            f"{task['date']} - {task['status']}"
+        )
+
 
 def delete_task():
     del_task = input("Enter id to delete a task: ")
