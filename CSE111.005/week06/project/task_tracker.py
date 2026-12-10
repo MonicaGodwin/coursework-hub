@@ -83,20 +83,34 @@ def delete_task():
     print("Task ID not found.")
 
 def update_task():
-    task_id_to_update = input("Enter task id: ")
-    task_to_update = input("Enter task to update: ")
+    task_id = input("Enter task ID: ")
+
     for task in tasks:
-        if task["task_id"] == task_id_to_update:
-            task["task_id"] = task_to_update
-            print("Task updated")
+        if task["id"] == task_id:
+            new_task = input("Enter the new task: ")
+
+            task["task"] = new_task
+
+            save_tasks()
+
+            print("Task updated successfully!")
+            return
+
+    print("Task ID not found.")
 
 def summarize_task():
-    task_id = input("Enter task id: ")
+    task_id = input("Enter task ID: ")
+
     for task in tasks:
         if task["id"] == task_id:
             print(
-                f"{task} was added on the {task["dated"]} with the status {task["status"]}"
+                f"{task['task']} was added on "
+                f"{task['date']} with the status "
+                f"{task['status']}."
             )
+            return
+
+    print("Task ID not found.")
 
 
 def track_progress():
