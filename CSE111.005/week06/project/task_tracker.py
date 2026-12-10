@@ -70,26 +70,17 @@ def display_tasks():
 
 
 def delete_task():
-    del_task = input("Enter id to delete a task: ")
-
-    task_found = False
+    del_task = input("Enter ID to delete a task: ")
 
     for task in tasks:
         if task["id"] == del_task:
             tasks.remove(task)
-            task_found = True
-            print("Task deleted successfully")
-            break
+            save_tasks()
 
-    if not task_found:
-        print("Task ID not found")
-    with open("task.csv", "w", newline="") as file:
-        writer = csv.DictWriter(
-            file,
-            fieldnames=["id", "task", "date", "status"]
-        )
-        writer.writeheader()
-        writer.writerows(tasks)
+            print("Task deleted successfully!")
+            return
+
+    print("Task ID not found.")
 
 def update_task():
     task_id_to_update = input("Enter task id: ")
