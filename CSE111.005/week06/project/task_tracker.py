@@ -10,12 +10,19 @@ import datetime
 # }
 
 def load_tasks():
-    task = []
-    with open("task.csv", "r") as file:
-        reader = csv.DictReader(file)
-        for rows in reader:
-            task.append(rows)
-    return task
+    tasks = []
+
+    try:
+        with open("task.csv", "r", newline="") as file:
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                tasks.append(row)
+
+    except FileNotFoundError:
+        pass
+
+    return tasks
 
 tasks = load_tasks()
 
